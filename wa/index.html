@@ -7,18 +7,29 @@
 <meta name="referrer" content="no-referrer">
 <title>WhatsApp · William D. Saenz</title>
 <script>
-// Redirección inmediata, antes de dibujar la página: con ?ar o ?uy no se muestra ninguna interfaz.
+// Con ?ar o ?uy abre la app de WhatsApp directo, antes de dibujar la página; sin app, cae a wa.me.
 // Los números se arman en el cliente y no aparecen como texto legible en el código fuente.
 var WA = (function () {
   var n = { ar: ['8490', '985', '611', '945'], uy: ['52', '084', '869', '895'] };
   var msg = encodeURIComponent('Hola William, vi tu portafolio y quería contactarte.');
-  function url(k) {
-    return 'https://wa.me/' + n[k].map(function (s) { return s.split('').reverse().join(''); }).reverse().join('') + '?text=' + msg;
-  }
+  function num(k) { return n[k].map(function (s) { return s.split('').reverse().join(''); }).reverse().join(''); }
+  function web(k) { return 'https://wa.me/' + num(k) + '?text=' + msg; }
+  function app(k) { return 'whatsapp://send?phone=' + num(k) + '&text=' + msg; }
   var q = location.search.toLowerCase();
   var k = /uy|uruguay/.test(q) ? 'uy' : (/ar|argentina/.test(q) ? 'ar' : null);
-  if (k) { document.documentElement.className = 'go'; location.replace(url(k)); }
-  return url;
+  if (k) {
+    document.documentElement.className = 'go';
+    // 1) abre la app instalada directamente, sin la página intermedia de WhatsApp
+    var left = false;
+    function bye() { left = true; }
+    window.addEventListener('blur', bye);
+    window.addEventListener('pagehide', bye);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) bye(); });
+    location.href = app(k);
+    // 2) si no hay app instalada, a los 1,6 s cae a la versión web
+    setTimeout(function () { if (!left && !document.hidden) location.replace(web(k)); }, 1600);
+  }
+  return web;
 })();
 </script>
 <style>
