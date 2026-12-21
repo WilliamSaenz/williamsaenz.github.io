@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Abriendo WhatsApp…</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#07080A;color:#E9ECEF;font:16px/1.6 system-ui,sans-serif;text-align:center;padding:24px}a{color:#FF6A2B}</style>
+</head>
+<body>
+<main>
+<p>Abriendo WhatsApp…</p>
+<p id="fb" hidden>Si no se abre, <a id="go" href="https://williamsaenz.github.io/#contacto">tocá acá</a>.</p>
+<noscript><p>Para contactarme sin JavaScript, escribime por <a href="https://www.linkedin.com/in/william-saenz-s">LinkedIn</a>.</p></noscript>
+</main>
+<script>
+(function () {
+  // número armado en el cliente: no aparece como texto legible en el código fuente
+  var p = ['520', '848', '69', '895'].map(function (s) { return s.split('').reverse().join(''); }).reverse().join('');
+  var msg = encodeURIComponent('Hola William, vi tu portafolio y quería contactarte.');
+  var url = 'https://wa.me/' + p + '?text=' + msg;
+  document.getElementById('go').href = url;
+  document.getElementById('fb').hidden = false;
+  location.replace(url);
+})();
+</script>
+</body>
+</html>
