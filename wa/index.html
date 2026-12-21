@@ -4,9 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
 <title>WhatsApp · William D. Saenz</title>
+<script>
+// Redirección inmediata, antes de dibujar la página: con ?ar o ?uy no se muestra ninguna interfaz.
+// Los números se arman en el cliente y no aparecen como texto legible en el código fuente.
+var WA = (function () {
+  var n = { ar: ['8490', '985', '611', '945'], uy: ['52', '084', '869', '895'] };
+  var msg = encodeURIComponent('Hola William, vi tu portafolio y quería contactarte.');
+  function url(k) {
+    return 'https://wa.me/' + n[k].map(function (s) { return s.split('').reverse().join(''); }).reverse().join('') + '?text=' + msg;
+  }
+  var q = location.search.toLowerCase();
+  var k = /uy|uruguay/.test(q) ? 'uy' : (/ar|argentina/.test(q) ? 'ar' : null);
+  if (k) { document.documentElement.className = 'go'; location.replace(url(k)); }
+  return url;
+})();
+</script>
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#07080A;color:#E9ECEF;font:16px/1.6 system-ui,sans-serif;text-align:center;padding:24px}
+html,body{background:#07080A}
+html.go main{display:none}
+body{margin:0;min-height:100vh;display:grid;place-items:center;color:#E9ECEF;font:16px/1.6 system-ui,sans-serif;text-align:center;padding:24px}
 h1{font-size:20px;font-weight:600;margin:0 0 18px}
 .opts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .opts a{display:inline-block;min-width:190px;padding:12px 18px;border:1px solid #FF6A2B;border-radius:999px;color:#E9ECEF;text-decoration:none}
@@ -17,7 +35,7 @@ a{color:#FF6A2B}
 </head>
 <body>
 <main>
-<h1 id="t">Elegí por dónde escribirme</h1>
+<h1>WhatsApp</h1>
 <div class="opts">
 <a id="ar" href="#">WhatsApp Argentina</a>
 <a id="uy" href="#">WhatsApp Uruguay</a>
@@ -26,26 +44,8 @@ a{color:#FF6A2B}
 <noscript><p>Para contactarme sin JavaScript, escribime por <a href="https://www.linkedin.com/in/william-saenz-s">LinkedIn</a>.</p></noscript>
 </main>
 <script>
-(function () {
-  // números armados en el cliente: no aparecen como texto legible en el código fuente
-  var n = {
-    ar: ['8490', '985', '611', '945'],
-    uy: ['52', '084', '869', '895']
-  };
-  var msg = encodeURIComponent('Hola William, vi tu portafolio y quería contactarte.');
-  function url(k) {
-    var p = n[k].map(function (s) { return s.split('').reverse().join(''); }).reverse().join('');
-    return 'https://wa.me/' + p + '?text=' + msg;
-  }
-  document.getElementById('ar').href = url('ar');
-  document.getElementById('uy').href = url('uy');
-  var q = location.search.toLowerCase();
-  var k = /uy|uruguay/.test(q) ? 'uy' : (/ar|argentina/.test(q) ? 'ar' : null);
-  if (k) {
-    document.getElementById('t').textContent = 'Abriendo WhatsApp…';
-    location.replace(url(k));
-  }
-})();
+document.getElementById('ar').href = WA('ar');
+document.getElementById('uy').href = WA('uy');
 </script>
 </body>
 </html>
