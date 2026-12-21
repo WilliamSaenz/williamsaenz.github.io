@@ -1,605 +1,657 @@
 <!DOCTYPE html>
-<html lang="es" class="notranslate">
+<html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="google" content="notranslate" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>William D. Saenz | Portafolio Técnico</title>
-
-  <style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>William D. Saenz — Ingeniero civil · Datos, planificación y control de proyectos</title>
+<meta name="description" content="Ingeniero civil especializado en análisis de datos, planificación y control de proyectos (EVM, curva S, forecast, CAPEX/OPEX) y presupuestos, con base técnica en obras, geotecnia y pavimentos. Python, SQL, Power BI, Primavera P6.">
+<meta name="theme-color" content="#07080A">
+<link rel="canonical" href="https://williamsaenz.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="William D. Saenz — Datos, planificación y control de proyectos">
+<meta property="og:description" content="Ingeniero civil: datos, planificación y control de proyectos, presupuestos, geotecnia y pavimentos.">
+<meta property="og:url" content="https://williamsaenz.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"William D. Saenz","jobTitle":"Ingeniero civil — Datos, planificación y control de proyectos","url":"https://williamsaenz.github.io/","sameAs":["https://www.linkedin.com/in/william-saenz-s","https://github.com/williamsaenz"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Universidad Nacional de Colombia"},{"@type":"CollegeOrUniversity","name":"Universidad Nacional Arturo Jauretche"}],"knowsAbout":["Análisis de datos","Python","SQL","Power BI","DAX","Pandas","NumPy","Spark","Machine Learning","Deep Learning","ETL","Primavera P6","MS Project","WBS/EDT","CPM","Earned Value Management","Curva S","Forecast","3WLA","CAPEX","OPEX","APU","Presupuestos","Geotecnia","Pavimentos","SPT","CBR","Proctor"]}
+</script>
+<style>
 :root{
-  --bg:#07111f;
-  --panel:#0d1b2d;
-  --line:rgba(255,255,255,.16);
-  --text:#f8fafc;
-  --muted:#d4e0ee;
-  --blue:#38bdf8;
-  --gold:#d6ad4f;
-  --green:#39ff14;
-  --shadow:0 24px 64px rgba(0,0,0,.38);
-  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "SF Mono", "Cascadia Code", "Courier New", monospace;
+  --bg:#07080A; --bg2:#0C0E11; --line:#1E2228; --ink:#E9ECEF; --ink2:#AEB5BD; --mute:#848D97;
+  --acc:#FF6A2B; --acc-ink:#0B0B0B; --pv:#8E98A3; --ev:#FF6A2B; --ac:#6FB7FF;
+  --display:'Syne',system-ui,sans-serif; --body:'Geist',system-ui,sans-serif; --mono:'Geist Mono',ui-monospace,monospace;
+  --pad:clamp(20px,4vw,56px); --max:1320px; --ease:cubic-bezier(.16,.84,.24,1);
 }
-
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+::selection{background:var(--acc);color:var(--acc-ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.skip{position:absolute;left:-999px;top:12px;background:var(--acc);color:var(--acc-ink);padding:10px 16px;z-index:100}
+.skip:focus{left:12px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;gap:14px;align-items:center;margin:0}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--acc);flex:none}
 
-html{-webkit-text-size-adjust:100%}
-
-body{
-  margin:0;
-  min-height:100vh;
-  font-family:var(--font-body);
-  background:
-    radial-gradient(circle at 8% 10%, rgba(56,189,248,.17), transparent 30%),
-    radial-gradient(circle at 82% 18%, rgba(214,173,79,.13), transparent 25%),
-    linear-gradient(135deg, #07111f 0%, #0b1f33 100%);
-  color:var(--text);
-}
-
-a{color:inherit;text-decoration:none}
-
-a:focus-visible,
-button:focus-visible{
-  outline:2px solid var(--blue);
-  outline-offset:3px;
-  border-radius:8px;
-}
-
-.page{
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-}
-
-header{
-  padding:12px clamp(20px, 5vw, 64px);
-  border-bottom:1px solid var(--line);
-  background:rgba(7,17,31,.80);
-  backdrop-filter:blur(14px);
-  position:sticky;
-  top:0;
-  z-index:10;
-}
-
-.topbar{
-  width:100%;
-  max-width:1700px;
-  margin:0 auto;
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:space-between;
-  align-items:center;
-  gap:14px;
-}
-
-.terminal{
-  color:var(--green);
-  font-family:var(--font-mono);
-  font-size:clamp(12px, 1.4vw, 16px);
-  font-weight:800;
-  letter-spacing:.2px;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  max-width:100%;
-}
-
-.top-actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  justify-content:flex-end;
-  align-items:center;
-}
-
-.btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:38px;
-  padding:8px 16px;
-  border-radius:12px;
-  border:2px solid var(--blue);
-  color:var(--text);
-  font-weight:700;
-  font-size:14px;
-  white-space:nowrap;
-  transition:transform .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease;
-  background:rgba(7,17,31,.42);
-}
-
-.btn:hover{
-  transform:translateY(-2px);
-  background:var(--blue);
-  color:#07111f;
-  box-shadow:0 12px 25px rgba(56,189,248,.18);
-}
-
-.btn.gold{
-  border-color:var(--gold);
-  color:var(--gold);
-}
-
-.btn.gold:hover{
-  background:var(--gold);
-  color:#07111f;
-  box-shadow:0 12px 25px rgba(214,173,79,.20);
-}
-
-footer{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  color:var(--muted);
-  border-top:1px solid var(--line);
-  font-size:12px;
-  background:rgba(7,17,31,.52);
-  font-weight:600;
-  padding:10px 20px;
-}
-
-.badge{
-  color:var(--green);
-  font-family:var(--font-mono);
-  font-size:12px;
-  font-weight:800;
-  margin-bottom:6px;
-}
-
-.highlight{
-  color:var(--gold);
-  font-weight:800;
-}
-
-main{
-  flex:1;
-  width:min(1700px, 94vw);
-  margin:0 auto;
-  padding:clamp(12px, 2vw, 22px) 0;
-  display:grid;
-  grid-template-columns:1fr 1.12fr;
-  align-items:start;
-  gap:clamp(14px, 2vw, 24px);
-}
-
-.hero-card,
-.content-card{
-  border:1px solid var(--line);
-  background:rgba(13,27,45,.89);
-  border-radius:24px;
-  box-shadow:var(--shadow);
-}
-
-.hero-card{
-  padding:clamp(18px, 2.5vw, 26px);
-  display:flex;
-  flex-direction:column;
-  gap:16px;
-}
-
-h1{
-  margin:0;
-  font-size:clamp(36px, 5vw, 60px);
-  line-height:.97;
-  letter-spacing:clamp(-1.2px, -0.04em, -2.6px);
-}
-
-.subtitle{
-  margin:0;
-  color:var(--muted);
-  font-size:clamp(15px, 1.2vw, 18px);
-  line-height:1.4;
-}
-
-.quick-stats{
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));
-  gap:10px;
-}
-
-.stat{
-  padding:12px 14px;
-  border-radius:16px;
-  border:1px solid var(--line);
-  background:rgba(7,17,31,.44);
-}
-
-.stat strong{
-  display:block;
-  color:var(--blue);
-  font-size:18px;
-  margin-bottom:4px;
-}
-
-.stat span{
-  color:#f2f8ff;
-  font-size:12.5px;
-  line-height:1.3;
-  font-weight:600;
-}
-
-.main-cta{
-  padding:clamp(14px, 1.8vw, 20px);
-  border-radius:20px;
-  border:1px solid rgba(214,173,79,.66);
-  background:
-    linear-gradient(135deg, rgba(214,173,79,.19), rgba(56,189,248,.07)),
-    rgba(7,17,31,.52);
-}
-
-.main-cta small{
-  color:var(--green);
-  font-family:var(--font-mono);
-  font-weight:800;
-  display:block;
-  margin-bottom:6px;
-  font-size:12px;
-}
-
-.main-cta h2.cta-title{
-  margin:0 0 8px;
-  color:var(--gold);
-  font-size:clamp(18px, 1.7vw, 23px);
-  line-height:1.15;
-  border-bottom:0;
-  padding-bottom:0;
-}
-
-.main-cta p{
-  margin:0 0 12px;
-  color:#f4f9ff;
-  font-size:clamp(13px, 1vw, 14.5px);
-  line-height:1.45;
-  font-weight:600;
-}
-
-.content-card{
-  display:flex;
-  flex-direction:column;
-  min-height:260px;
-  overflow:hidden;
-}
-
-.tabs{
-  display:flex;
-  border-bottom:1px solid var(--line);
-  background:rgba(7,17,31,.40);
-  overflow-x:auto;
-  -webkit-overflow-scrolling:touch;
-  scrollbar-width:thin;
-}
-
-.tab-btn{
-  flex:1 0 auto;
-  white-space:nowrap;
-  border:0;
-  border-right:1px solid var(--line);
-  padding:12px 14px;
-  color:#dcecff;
-  background:transparent;
-  font-weight:800;
-  cursor:pointer;
-  transition:background .2s ease, color .2s ease;
-  font-size:clamp(12.5px, 1vw, 14px);
-}
-
-.tab-btn:last-child{border-right:0}
-
-.tab-btn:hover,
-.tab-btn.active{
-  color:#07111f;
-  background:var(--gold);
-}
-
-.panel-wrap{
-  flex:1;
-  display:flex;
-}
-
-.panel{
-  display:none;
-  flex-direction:column;
-  width:100%;
-  padding:clamp(16px, 2.2vw, 24px);
-  animation:fade .25s ease;
-}
-
-.panel.active{display:flex}
-
-@media (prefers-reduced-motion: reduce){
-  .panel{animation:none}
-  .btn:hover{transform:none}
-}
-
-@keyframes fade{
-  from{opacity:0; transform:translateY(8px)}
-  to{opacity:1; transform:translateY(0)}
-}
-
-h2{
-  margin:0 0 10px;
-  color:var(--blue);
-  font-size:clamp(19px, 1.8vw, 25px);
-  line-height:1.15;
-  border-bottom:1px solid var(--line);
-  padding-bottom:10px;
-}
-
-p, li{
-  color:#f5faff;
-  line-height:1.5;
-  font-size:clamp(13.5px, 1vw, 15.5px);
-  font-weight:500;
-}
-
-ul{
-  padding-left:22px;
-  margin:12px 0 0;
-}
-
-li{margin-bottom:6px}
-
-.profile-box{
-  padding:16px clamp(14px, 2vw, 22px);
-  border-radius:18px;
-  border:1px solid rgba(56,189,248,.32);
-  background:rgba(7,17,31,.42);
-  margin-top:12px;
-}
-
-.profile-box p{margin:0 0 10px}
-.profile-box p:last-child{margin-bottom:0}
-
-.skill-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
-  gap:10px;
-  margin-top:12px;
-}
-
-.skill-card{
-  padding:14px;
-  border-radius:16px;
-  border:1px solid var(--line);
-  background:rgba(7,17,31,.46);
-}
-
-.skill-card h3{
-  margin:0 0 6px;
-  color:var(--gold);
-  font-size:16.5px;
-}
-
-.skill-card p{
-  font-size:13.5px;
-  margin:0;
-}
-
-.tags{
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
-  margin-top:10px;
-}
-
-.tag{
-  border:1px solid rgba(56,189,248,.42);
-  background:rgba(56,189,248,.13);
-  border-radius:999px;
-  padding:5px 10px;
-  color:var(--text);
-  font-size:12px;
-  font-weight:700;
-}
-
-.doc-buttons{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:12px;
-}
-
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(7,8,10,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+.brand{font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-decoration:none;display:flex;gap:10px;align-items:center}
+.brand i{width:9px;height:9px;background:var(--acc);display:inline-block;transform:rotate(45deg)}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.nav ul a{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink2);padding:10px 0;position:relative}
+.nav ul a:hover,.nav ul a[aria-current="true"]{color:var(--ink)}
+.nav ul a[aria-current="true"]::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--acc)}
+.cta-sm{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);padding:11px 16px;transition:background .25s,color .25s}
+.cta-sm:hover{background:var(--ink);color:var(--bg)}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--ink);width:44px;height:44px;cursor:pointer}
 @media (max-width:980px){
-  main{
-    grid-template-columns:1fr;
-  }
+  .nav ul{position:fixed;inset:68px 0 auto 0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px var(--pad) 20px;display:none}
+  .nav ul.open{display:flex}
+  .nav ul a{display:block;padding:14px 0;font-size:14px}
+  .menu-btn{display:inline-flex;align-items:center;justify-content:center}
+  .cta-sm{display:none}
 }
 
-@media (max-width:720px){
-  header{padding:14px 18px}
-  .topbar{justify-content:center;text-align:center}
-  .terminal{order:2; max-width:100%}
-  .top-actions{
-    order:1;
-    width:100%;
-    display:grid;
-    grid-template-columns:1fr 1fr;
-  }
-  main{width:calc(100% - 32px); padding:16px 0}
-  .hero-card,.content-card{border-radius:20px}
-  .quick-stats{grid-template-columns:1fr 1fr}
-  .tab-btn{padding:14px 12px}
-}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:96px 0 clamp(40px,8vh,88px);overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-fade{position:absolute;inset:auto 0 0 0;height:50%;background:linear-gradient(to top,var(--bg) 18%,transparent);pointer-events:none}
+.hud{position:absolute;right:var(--pad);top:96px;width:260px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--mute);border:1px solid var(--line);background:rgba(7,8,10,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hud header{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--ink2)}
+.hud dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:0;padding:12px 14px}
+.hud dt{color:var(--mute)} .hud dd{margin:0;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.hud .k{display:inline-block;width:8px;height:2px;vertical-align:middle;margin-right:6px}
+.hud footer{padding:8px 14px;border-top:1px solid var(--line);font-size:10.5px}
+.hud .bad{color:var(--acc)} .hud .ok{color:#7FD99A}
+@media (max-width:760px){.hud{display:none}}
+.hero .wrap{position:relative;width:100%;text-shadow:0 0 24px #07080A,0 0 8px #07080A}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(48px,9.6vw,164px);line-height:.92;letter-spacing:-.04em;margin:22px 0 0;padding-bottom:.06em}
+.hero h1 .ln{display:block;animation:up 1.2s var(--ease) both}
+.hero h1 .ln:nth-child(2){animation-delay:.12s}
+.hero-row{display:flex;flex-wrap:wrap;gap:32px 64px;justify-content:space-between;align-items:flex-end;margin-top:34px}
+.hero-row p{margin:0;max-width:600px;font-size:clamp(17px,1.5vw,20px);line-height:1.6;font-weight:300;color:#C9CFD5}
+.hero-row p strong{font-weight:500;color:var(--ink)}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 24px;font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn svg{width:14px;height:14px}
+.hero .btn{text-shadow:none}
+@keyframes up{from{opacity:0;transform:translateY(40%)}}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}}
+.fade-in{animation:fade 1s .35s var(--ease) both}
 
-@media (max-width:480px){
-  .quick-stats{grid-template-columns:1fr}
+/* generic sections */
+.sec{padding:clamp(96px,14vh,160px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
+.sec-head h2{font-family:var(--display);font-weight:700;font-size:clamp(40px,5.5vw,80px);line-height:.95;letter-spacing:-.03em;margin:18px 0 0}
+.sec-head p{margin:0;max-width:440px;color:var(--ink2);line-height:1.6}
+
+.statement{font-family:var(--display);font-weight:600;font-size:clamp(30px,4vw,58px);line-height:1.12;letter-spacing:-.02em;margin:40px 0 0;max-width:1200px}
+.statement .w{opacity:.16;transition:opacity .25s linear}
+.statement .w.on{opacity:1}
+.statement em{font-style:normal;color:var(--acc)}
+
+/* capabilities */
+.caps{border-top:1px solid var(--line)}
+.caps details{border-bottom:1px solid var(--line)}
+.caps summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:20px;align-items:center;padding:30px 0;transition:padding-left .4s var(--ease)}
+.caps summary::-webkit-details-marker{display:none}
+.caps summary:hover{padding-left:18px}
+.caps .n{font-family:var(--mono);font-size:13px;color:var(--mute)}
+.caps h3{font-family:var(--display);font-weight:700;line-height:1;letter-spacing:-.025em;margin:0;transition:color .3s}
+.caps .l1 h3{font-size:clamp(30px,4.6vw,66px)} .caps .l2 h3{font-size:clamp(28px,4vw,56px)} .caps .l3 h3{font-size:clamp(26px,3.4vw,46px)}
+.caps summary:hover h3,.caps details[open] h3{color:var(--acc)}
+.plus{width:44px;height:44px;border:1px solid var(--line);position:relative;transition:border-color .3s}
+.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%)}
+.plus::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .4s}
+details[open] .plus{border-color:var(--acc)}
+details[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
+.caps .body{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1fr);gap:20px;padding:0 0 40px}
+.caps .body p{margin:0;grid-column:2;color:var(--ink2);font-size:17px;line-height:1.65;max-width:540px}
+.chips{grid-column:3;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;margin:0;padding:0}
+.chips li{list-style:none;font-family:var(--mono);font-size:12px;letter-spacing:.03em;padding:8px 12px;border:1px solid var(--line)}
+@media (max-width:760px){.caps summary{grid-template-columns:40px minmax(0,1fr) auto}.caps .body{grid-template-columns:1fr}.caps .body p,.chips{grid-column:1}}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;border-top:1px solid var(--line)}
+.pipe::before{content:"";position:absolute;top:-1px;left:0;height:2px;width:var(--fill,0%);background:var(--acc)}
+.step{padding:30px 24px 0 0}
+.step .k{font-family:var(--mono);font-size:12px;color:var(--acc);letter-spacing:.1em}
+.step h3{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:-.01em;margin:16px 0 10px}
+.step p{margin:0;color:var(--ink2);line-height:1.6;font-size:15px}
+@media (max-width:1000px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}}
+@media (max-width:520px){.pipe{grid-template-columns:1fr}}
+
+/* projects horizontal */
+.hscroll{height:420vh}
+.hsticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:-24px 0 28px}
+.filters button{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:none;color:var(--ink2);border:1px solid var(--line);padding:0 14px;min-height:40px;cursor:pointer;transition:all .25s}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.track{display:flex;gap:20px;padding:0 var(--pad);will-change:transform}
+.card{flex:0 0 min(460px,82vw);min-height:min(500px,60vh);background:var(--bg2);border:1px solid var(--line);padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;position:relative;overflow:hidden;transition:border-color .3s,opacity .3s}
+.card:hover{border-color:var(--acc)}
+.card[hidden]{display:none}
+.card .top{display:flex;justify-content:space-between;gap:12px}
+.card .big{position:absolute;right:-6px;top:36px;font-family:var(--display);font-weight:800;font-size:190px;line-height:1;color:#11141A;letter-spacing:-.06em;pointer-events:none}
+.card h3{font-family:var(--display);font-weight:700;font-size:clamp(26px,2.6vw,38px);line-height:1.02;letter-spacing:-.02em;margin:0 0 14px;position:relative}
+.card p{margin:0 0 22px;color:var(--ink2);line-height:1.6;font-size:15.5px;position:relative}
+.card ul{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 24px;padding:0;position:relative}
+.card li{list-style:none;font-family:var(--mono);font-size:11.5px;padding:6px 10px;border:1px solid var(--line)}
+.card .go{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);position:relative}
+.card.end{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);justify-content:flex-end}
+.card.end h3,.card.end .go{color:var(--acc-ink)}
+.hbar{margin:36px var(--pad) 0;height:1px;background:var(--line);position:relative}
+.hbar i{position:absolute;left:0;top:0;height:1px;background:var(--ink);width:0}
+@media (max-width:760px){.hscroll{height:auto}.hsticky{position:static;height:auto;padding:96px 0 24px}.track{flex-direction:column;transform:none!important}.card{flex-basis:auto;min-height:0}.card .big{font-size:120px}.hbar{display:none}}
+
+/* experience */
+.xp{border-top:1px solid var(--line)}
+.xp article{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);gap:24px;padding:34px 0;border-bottom:1px solid var(--line)}
+.xp .when{font-family:var(--mono);font-size:12.5px;color:var(--mute);letter-spacing:.06em;padding-top:8px}
+.xp h3{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.015em;margin:0 0 6px;line-height:1.1}
+.xp .org{margin:0;color:var(--ink2);font-size:15px}
+.xp ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.xp li{color:var(--ink2);font-size:15px;line-height:1.55;padding-left:18px;position:relative}
+.xp li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:1px;background:var(--acc)}
+.xp strong{color:var(--ink);font-weight:500}
+@media (max-width:860px){.xp article{grid-template-columns:1fr;gap:12px}}
+
+/* education */
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.edu article{border:1px solid var(--line);background:var(--bg2);padding:clamp(24px,3vw,40px)}
+.edu h3{font-family:var(--display);font-weight:700;font-size:clamp(24px,2.4vw,34px);letter-spacing:-.02em;margin:10px 0 6px;line-height:1.05}
+.edu .org{margin:0 0 20px;color:var(--ink2)}
+.mods{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.mods li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.mods li span:last-child{font-family:var(--mono);font-size:11.5px;color:var(--mute);text-align:right}
+@media (max-width:860px){.edu{grid-template-columns:1fr}}
+
+/* credentials */
+.creds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;border-top:1px solid var(--line)}
+.creds .row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+.creds .n{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.creds .t{font-family:var(--display);font-weight:600;font-size:clamp(19px,1.9vw,24px);letter-spacing:-.01em}
+.creds .f{font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+@media (max-width:760px){.creds{grid-template-columns:1fr}}
+
+/* contact */
+.contact{border-top:1px solid var(--line);padding:clamp(96px,16vh,180px) 0 48px}
+.contact .huge{display:block;font-family:var(--display);font-weight:800;font-size:clamp(52px,9.5vw,150px);line-height:.88;letter-spacing:-.045em;text-decoration:none;margin:24px 0 0;background:none;border:0;color:var(--ink);padding:0;text-align:left;cursor:pointer}
+.contact .huge span{display:inline-block;transition:transform .5s var(--ease),color .3s}
+.contact .huge:hover span,.contact .huge:focus-visible span{color:var(--acc);transform:translateX(16px)}
+.mailout{font-family:var(--mono);font-size:14px;color:var(--ink2);margin:22px 0 0;min-height:20px}
+.links{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:64px;border-top:1px solid var(--line)}
+.links a{padding:24px 20px 24px 0;text-decoration:none;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);transition:color .25s}
+.links a:hover{color:var(--acc)}
+@media (max-width:1100px){.links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.links{grid-template-columns:1fr}}
+footer.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:40px 0 48px;color:var(--mute)}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.no-js .reveal{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero h1 .ln,.fade-in{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .statement .w{opacity:1}
+  .caps summary,.contact .huge span{transition:none}
 }
-  </style>
+</style>
 </head>
+<body class="no-js">
+<a class="skip" href="#main">Saltar al contenido</a>
 
-<body>
-  <div class="page">
-    <header>
-      <div class="topbar">
-        <div class="terminal" id="terminal"></div>
-
-        <nav class="top-actions" aria-label="Accesos principales">
-          <a class="btn gold" href="docs/cv-william-saenz.pdf" target="_blank">Ver CV</a>
-          <a class="btn" href="https://www.linkedin.com/in/william-saenz-s" target="_blank">LinkedIn</a>
-          <a class="btn" href="mailto:williamsaenz343@gmail.com">Correo</a>
-          <a class="btn" href="https://wa.me/59896848025" target="_blank">WhatsApp</a>
-        </nav>
-      </div>
-    </header>
-
-    <main>
-      <section class="hero-card" aria-label="Entrada profesional">
-        <div>
-          <div class="badge">&gt; sistema profesional activo</div>
-          <h1>William D.<br>Saenz</h1>
-
-          <p class="subtitle">
-            Ingeniería Civil, Análisis de Datos y
-            <span class="highlight">Gestión Ejecutiva</span>
-            para proyectos técnicos.
-          </p>
-        </div>
-
-        <div class="quick-stats">
-          <div class="stat"><strong>Civil</strong><span>Obra, suelos, pavimentos y oficina técnica</span></div>
-          <div class="stat"><strong>Data</strong><span>Reportes, tableros, SQL, Python y Power BI</span></div>
-          <div class="stat"><strong>Gestión</strong><span>Planificación, KPIs, control y trazabilidad</span></div>
-        </div>
-
-        <div class="main-cta">
-          <small>&gt; acceso destacado</small>
-          <h2 class="cta-title">Portafolio de proyectos</h2>
-          <p>
-            Entrada principal a proyectos técnicos trabajados en ingeniería civil,
-            presupuestos, gestión, automatización, análisis de datos y reportabilidad.
-          </p>
-          <a class="btn gold" href="proyectos/">Entrar al portafolio</a>
-        </div>
-      </section>
-
-      <section class="content-card" aria-label="Información profesional">
-        <div class="tabs" role="tablist">
-          <button class="tab-btn active" data-tab="profile">Perfil</button>
-          <button class="tab-btn" data-tab="tools">Herramientas</button>
-          <button class="tab-btn" data-tab="application">Aplicación</button>
-          <button class="tab-btn" data-tab="credentials">Credenciales</button>
-        </div>
-
-        <div class="panel-wrap">
-          <article class="panel active" id="profile">
-            <h2>Perfil profesional</h2>
-            <p>
-              Ingeniero Civil con experiencia en gestión técnica, control documental,
-              geotecnia, pavimentos, planificación de obra y análisis de datos.
-            </p>
-
-            <div class="profile-box">
-              <p>
-                Perfil orientado a integrar ingeniería, data analytics y gestión ejecutiva
-                para organizar información técnica, generar reportes claros, dar trazabilidad
-                a procesos y apoyar la toma de decisiones en proyectos de infraestructura.
-              </p>
-
-              <p>
-                Actualmente complementa su formación con Ciencia de Datos, orientando su carrera
-                hacia soluciones data-driven aplicadas a ingeniería civil, operaciones, oficina
-                técnica y seguimiento ejecutivo de proyectos.
-              </p>
-            </div>
-          </article>
-
-          <article class="panel" id="tools">
-            <h2>Áreas y herramientas clave</h2>
-
-            <div class="skill-grid">
-              <div class="skill-card">
-                <h3>Ingeniería Civil</h3>
-                <p>Obra, oficina técnica, geotecnia, pavimentos e infraestructura.</p>
-                <div class="tags">
-                  <span class="tag">AutoCAD</span><span class="tag">Civil 3D</span><span class="tag">Revit</span>
-                  <span class="tag">Geotecnia</span><span class="tag">Pavimentos</span><span class="tag">Presupuestos</span>
-                  <span class="tag">Cubicaciones</span>
-                </div>
-              </div>
-
-              <div class="skill-card">
-                <h3>Data &amp; Analytics</h3>
-                <p>Procesamiento, modelado, reportes, indicadores y soporte a decisiones.</p>
-                <div class="tags">
-                  <span class="tag">Excel avanzado</span><span class="tag">Power Query</span><span class="tag">Power BI</span>
-                  <span class="tag">SQL</span><span class="tag">Python</span><span class="tag">ETL</span>
-                </div>
-              </div>
-
-              <div class="skill-card">
-                <h3>Gestión Ejecutiva</h3>
-                <p>Seguimiento técnico, planificación, control y reportabilidad.</p>
-                <div class="tags">
-                  <span class="tag">MS Project</span><span class="tag">Primavera P6</span><span class="tag">Curva S</span>
-                  <span class="tag">SPI / CPI</span><span class="tag">KPIs</span><span class="tag">Control documental</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="panel" id="application">
-            <h2>Aplicación profesional</h2>
-            <ul>
-              <li>Procesamiento de datos de laboratorio, obra y oficina técnica.</li>
-              <li>Dashboards y reportes técnicos para seguimiento de KPIs de proyectos.</li>
-              <li>Análisis de información para soporte a decisiones en ingeniería civil.</li>
-              <li>Organización, trazabilidad y control documental de proyectos técnicos.</li>
-              <li>Planificación, seguimiento y reportabilidad con enfoque ejecutivo.</li>
-              <li>Integración de herramientas de ingeniería, data analytics y gestión de proyectos.</li>
-            </ul>
-          </article>
-
-          <article class="panel" id="credentials">
-            <h2>Credenciales y referencias</h2>
-            <p>
-              Documentación profesional seleccionada para consulta: título profesional,
-              plan de estudios, certificado de maestría, tarjeta profesional y referencias laborales.
-            </p>
-
-            <div class="doc-buttons">
-              <a class="btn gold" href="docs/titulo-profesional-apostillado.pdf" target="_blank">Título profesional</a>
-              <a class="btn gold" href="docs/plan_de_estudios_unal_med.pdf" target="_blank">Malla / Plan de estudios</a>
-              <a class="btn gold" href="docs/certificado-maestria.pdf" target="_blank">Certificado de maestría</a>
-              <a class="btn gold" href="docs/tarjeta-profesional-copnia.pdf" target="_blank">Tarjeta COPNIA</a>
-              <a class="btn" href="docs/referencia-practica-profesional.pdf" target="_blank">Referencia práctica</a>
-              <a class="btn" href="docs/referencia-laboratorio-suelos.pdf" target="_blank">Referencia laboratorio suelos</a>
-            </div>
-          </article>
-        </div>
-      </section>
-    </main>
-
-    <footer>© 2026 William D. Saenz | Ingeniería Civil + Data + Gestión Ejecutiva</footer>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><i aria-hidden="true"></i>W.D. SAENZ</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+      <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 1h18M0 6h18M0 11h18" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+    <nav aria-label="Principal">
+      <ul id="menu">
+        <li><a href="#perfil">Perfil</a></li>
+        <li><a href="#capacidades">Capacidades</a></li>
+        <li><a href="#metodo">Método</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#formacion">Formación</a></li>
+      </ul>
+    </nav>
+    <a class="cta-sm" href="#contacto">Contacto</a>
   </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
 
-  <script>
-    const texto = "> cargando portafolio técnico... sistema listo";
-    const terminal = document.getElementById("terminal");
-    let i = 0;
+<main id="main">
+  <section class="hero" id="top" aria-label="Presentación">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="hero-fade" aria-hidden="true"></div>
+    <aside class="hud" aria-label="Indicadores de valor ganado, datos ilustrativos">
+      <header><span>CONTROL · EVM</span><span id="hDate">CORTE S00</span></header>
+      <dl>
+        <dt><span class="k" style="background:var(--pv)"></span>PV · planificado</dt><dd id="hPV">—</dd>
+        <dt><span class="k" style="background:var(--ev)"></span>EV · ganado</dt><dd id="hEV">—</dd>
+        <dt><span class="k" style="background:var(--ac)"></span>AC · costo real</dt><dd id="hAC">—</dd>
+        <dt>SPI</dt><dd id="hSPI">—</dd>
+        <dt>CPI</dt><dd id="hCPI">—</dd>
+        <dt>EAC / BAC</dt><dd id="hEAC">—</dd>
+      </dl>
+      <footer>Datos ilustrativos · % del BAC · girar con el cursor</footer>
+    </aside>
+    <div class="wrap">
+      <p class="eyebrow fade-in">Ingeniería civil · Datos · Planificación y control</p>
+      <h1><span class="ln">William D.</span><span class="ln">Saenz</span></h1>
+      <div class="hero-row fade-in">
+        <p>Ingeniero civil especializado en <strong>datos, planificación y control de proyectos</strong>, con base técnica sólida en <strong>obras, geotecnia y pavimentos</strong>. Convierto el avance, el costo y el dato de campo en decisiones.</p>
+        <div class="actions">
+          <a class="btn primary" href="#proyectos">Ver proyectos
+            <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a class="btn" href="docs/cv-william-saenz.pdf">Descargar CV</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    function escribir(){
-      if(i < texto.length){
-        terminal.textContent += texto.charAt(i);
-        i++;
-        setTimeout(escribir, 38);
-      }
-    }
+  <section class="sec" id="perfil" aria-labelledby="perfil-t">
+    <div class="wrap">
+      <p class="eyebrow" id="perfil-t">01 — Perfil</p>
+      <p class="statement" id="statement">Integro análisis de datos, modelos predictivos y bases de datos con planificación, control de costos y criterio de obra. Del ensayo de suelo al tablero ejecutivo: <em>información confiable, trazable y lista para decidir.</em></p>
+    </div>
+  </section>
 
-    escribir();
+  <section class="sec" id="capacidades" aria-labelledby="cap-t" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow">02 — Capacidades</p><h2 id="cap-t">Datos y control,<br>con base de obra.</h2></div>
+        <p>Ordenadas por foco profesional. Cada una se apoya en las demás: el criterio de ingeniería define qué medir, los datos lo hacen visible y el control lo convierte en acción.</p>
+      </div>
+      <div class="caps reveal">
+        <details class="l1" open>
+          <summary><span class="n">01</span><h3>Datos, programación y automatización</h3><span class="plus" aria-hidden="true"></span></summary>
+          <div class="body"><p>Pipelines ETL, captura de información con formularios, integración y validación de datos de obra, laboratorio y oficina técnica. Tableros Power BI con modelos auditables y reportes ejecutivos.</p>
+            <ul class="chips"><li>Python</li><li>Pandas</li><li>NumPy</li><li>SQL</li><li>Power BI</li><li>DAX</li><li>Power Query</li><li>Spark</li><li>ETL</li><li>Google Apps Script</li></ul></div>
+        </details>
+        <details class="l1">
+          <summary><span class="n">02</span><h3>Planificación y control de proyectos</h3><span class="plus" aria-hidden="true"></span></summary>
+          <div class="body"><p>WBS/EDT, cronogramas CPM con línea base, programación a tres semanas (3WLA) y forecast. Valor ganado con PV, EV y AC; SPI, CPI y EAC; curvas S e histogramas de recursos para anticipar desvíos.</p>
+            <ul class="chips"><li>Primavera P6</li><li>MS Project</li><li>WBS / EDT</li><li>CPM</li><li>Baseline</li><li>Forecast</li><li>3WLA</li><li>PV · EV · AC</li><li>SPI · CPI · EAC</li><li>Curva S</li><li>Histogramas</li></ul></div>
+        </details>
+        <details class="l2">
+          <summary><span class="n">03</span><h3>Presupuestos e ingeniería de costos</h3><span class="plus" aria-hidden="true"></span></summary>
+          <div class="body"><p>Presupuestos, cubicaciones y análisis de precios unitarios con rendimientos reales. Estructura de CAPEX y OPEX, control de certificaciones y seguimiento de costos contra línea base.</p>
+            <ul class="chips"><li>CAPEX</li><li>OPEX</li><li>APU</li><li>Presupuestos</li><li>Cubicaciones</li><li>Rendimientos</li><li>Certificaciones</li></ul></div>
+        </details>
+        <details class="l3">
+          <summary><span class="n">04</span><h3>Machine Learning, Deep Learning y bases de datos</h3><span class="plus" aria-hidden="true"></span></summary>
+          <div class="body"><p>Estadística aplicada, regresión y modelos de clasificación y clustering con validación rigurosa. Modelado relacional y consultas SQL; procesamiento distribuido y bases NoSQL en formación de maestría.</p>
+            <ul class="chips"><li>Estadística</li><li>Regresión</li><li>scikit-learn</li><li>Machine Learning</li><li>Deep Learning</li><li>MySQL</li><li>SQLite</li><li>MongoDB</li><li>Spark · Hadoop</li></ul></div>
+        </details>
+        <details class="l3">
+          <summary><span class="n">05</span><h3>Geotecnia y pavimentos</h3><span class="plus" aria-hidden="true"></span></summary>
+          <div class="body"><p>Caracterización de suelos y análisis de ensayos de campo y laboratorio para fundaciones y pavimentos, con informes bajo ASTM y AASHTO. Indicadores de estado vial PCI e IRI.</p>
+            <ul class="chips"><li>SPT</li><li>CBR</li><li>Proctor</li><li>Granulometría</li><li>Compactación</li><li>Triaxial</li><li>Consolidación</li><li>PCI · IRI</li></ul></div>
+        </details>
+      </div>
+    </div>
+  </section>
 
-    const buttons = document.querySelectorAll(".tab-btn");
-    const panels = document.querySelectorAll(".panel");
+  <section class="sec" id="metodo" aria-labelledby="met-t" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow">03 — Método</p><h2 id="met-t">Del dato de obra<br>a la decisión.</h2></div>
+        <p>El mismo recorrido sirve para un ensayo CBR, un presupuesto o el avance semanal de un frente de trabajo.</p>
+      </div>
+      <div class="pipe" id="pipe">
+        <div class="step reveal"><span class="k">01 · CAPTURA</span><h3>Origen trazable</h3><p>Formularios y registros de campo con fuente, fecha y responsable identificados.</p></div>
+        <div class="step reveal"><span class="k">02 · ETL + BD</span><h3>Datos limpios</h3><p>Validación, normalización y carga a un modelo relacional con SQL, Power Query y Python.</p></div>
+        <div class="step reveal"><span class="k">03 · MODELO</span><h3>Análisis</h3><p>Estadística, regresión y Machine Learning para explicar y anticipar.</p></div>
+        <div class="step reveal"><span class="k">04 · CONTROL</span><h3>Desempeño</h3><p>PV, EV, AC, SPI, CPI y forecast contra la línea base, en curva S e histogramas.</p></div>
+        <div class="step reveal"><span class="k">05 · DECISIÓN</span><h3>Reporte ejecutivo</h3><p>Tableros que muestran desvíos, causas y próximas acciones (3WLA).</p></div>
+      </div>
+    </div>
+  </section>
 
-    buttons.forEach(button => {
-      button.addEventListener("click", () => {
-        const target = button.dataset.tab;
-        buttons.forEach(btn => btn.classList.remove("active"));
-        panels.forEach(panel => panel.classList.remove("active"));
-        button.classList.add("active");
-        document.getElementById(target).classList.add("active");
-      });
+  <section id="proyectos" class="hscroll" aria-labelledby="proy-t">
+    <div class="hsticky">
+      <div class="wrap" style="width:100%">
+        <div class="sec-head" style="margin-bottom:40px">
+          <div><p class="eyebrow">04 — Proyectos</p><h2 id="proy-t">Trabajo publicado</h2></div>
+          <p class="mono" style="color:var(--mute)">Desplazar para recorrer →</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filtrar proyectos por área">
+          <button type="button" data-f="all" aria-pressed="true">Todos</button>
+          <button type="button" data-f="data" aria-pressed="false">Datos y ML</button>
+          <button type="button" data-f="plan" aria-pressed="false">Planificación</button>
+          <button type="button" data-f="cost" aria-pressed="false">Costos</button>
+          <button type="button" data-f="geo" aria-pressed="false">Geotecnia y obra</button>
+        </div>
+      </div>
+      <div class="track" id="track">
+        <a class="card" data-a="data" href="proyectos/Gesti%C3%B3n/03-Machine%20Learning%20y%20Epidemiolog%C3%ADa/">
+          <span class="big" aria-hidden="true">01</span>
+          <span class="top mono"><span>01</span><span style="color:var(--mute)">Machine Learning</span></span>
+          <span><h3>Benchmark de 24 modelos de clasificación</h3>
+            <p>Clasificación de proteína C-reactiva en aguas residuales a partir de espectroscopía UV-Vis. Comparación, validación y selección del modelo ganador (SVM).</p>
+            <ul><li>Python</li><li>scikit-learn</li><li>Validación cruzada</li></ul>
+            <span class="go">Ver proyecto →</span></span>
+        </a>
+        <a class="card" data-a="data" href="proyectos/Gesti%C3%B3n/01-an%C3%A1lisis-estad%C3%ADstico-meteorol%C3%B3gico/">
+          <span class="big" aria-hidden="true">02</span>
+          <span class="top mono"><span>02</span><span style="color:var(--mute)">Estadística</span></span>
+          <span><h3>Análisis estadístico meteorológico</h3>
+            <p>Panel interactivo de estadística descriptiva, regresión lineal y validación no paramétrica sobre radiación solar y variables meteorológicas (2023-2024).</p>
+            <ul><li>Python</li><li>Regresión</li><li>Notebook</li></ul>
+            <span class="go">Ver proyecto →</span></span>
+        </a>
+        <a class="card" data-a="plan" href="proyectos/Gesti%C3%B3n/02-cronograma_subestaci%C3%B3n_el%C3%A9ctrica/">
+          <span class="big" aria-hidden="true">03</span>
+          <span class="top mono"><span>03</span><span style="color:var(--mute)">Planificación</span></span>
+          <span><h3>Cronograma de subestación eléctrica</h3>
+            <p>34 actividades en 5 fases con WBS, dependencias, camino crítico, línea base y recursos asignados. Archivo nativo de MS Project y Gantt.</p>
+            <ul><li>MS Project</li><li>WBS</li><li>CPM</li><li>Baseline</li></ul>
+            <span class="go">Ver proyecto →</span></span>
+        </a>
+        <a class="card" data-a="cost" href="proyectos/Obras%20Civiles/Presupuestos/index_casa_dos_plantas.html">
+          <span class="big" aria-hidden="true">04</span>
+          <span class="top mono"><span>04</span><span style="color:var(--mute)">Costos</span></span>
+          <span><h3>Presupuesto de vivienda de dos plantas</h3>
+            <p>Presupuesto por ítems con cómputos, análisis de precios unitarios y estructura de costos de obra.</p>
+            <ul><li>APU</li><li>Cubicaciones</li><li>Presupuesto</li></ul>
+            <span class="go">Ver proyecto →</span></span>
+        </a>
+        <a class="card" data-a="cost geo" href="proyectos/Obras%20Civiles/Presupuestos/index_ensayos.html">
+          <span class="big" aria-hidden="true">05</span>
+          <span class="top mono"><span>05</span><span style="color:var(--mute)">Costos · Laboratorio</span></span>
+          <span><h3>Cotizador de ensayos de laboratorio</h3>
+            <p>Herramienta interactiva para cotizar campañas de ensayos de suelos y materiales.</p>
+            <ul><li>JavaScript</li><li>Costos</li><li>Ensayos</li></ul>
+            <span class="go">Ver proyecto →</span></span>
+        </a>
+        <a class="card" data-a="geo" href="proyectos/Obras%20Civiles/Geotecnia%20y%20Pavimentos/">
+          <span class="big" aria-hidden="true">06</span>
+          <span class="top mono"><span>06</span><span style="color:var(--mute)">Geotecnia y pavimentos</span></span>
+          <span><h3>Guía técnica de suelos y pavimentos</h3>
+            <p>Mecánica de suelos, geotecnia aplicada y pavimentos: SPT, Proctor, granulometría, densidad de campo, PCI e IRI, con calculadoras, glosario de 112 términos y 22 fuentes.</p>
+            <ul><li>SPT</li><li>CBR</li><li>Proctor</li><li>PCI · IRI</li></ul>
+            <span class="go">Ver proyecto →</span></span>
+        </a>
+        <a class="card" data-a="data" href="proyectos/Automatizaci%C3%B3n%20ETL/01%20-%20Sistema%20de%20Informaci%C3%B3n%20Acad%C3%A9mica%20%28SIA%29/">
+          <span class="big" aria-hidden="true">07</span>
+          <span class="top mono"><span>07</span><span style="color:var(--mute)">Automatización ETL</span></span>
+          <span><h3>Sistema de información académica</h3>
+            <p>Aplicación interactiva de procesamiento y consulta de datos, de archivos planos a indicadores navegables.</p>
+            <ul><li>JavaScript</li><li>CSV / Excel</li><li>Dashboard</li></ul>
+            <span class="go">Ver proyecto →</span></span>
+        </a>
+        <a class="card" data-a="data plan" href="proyectos/Automatizaci%C3%B3n%20ETL/02%20-%20Data%20Analytics%20y%20Administraci%C3%B3n%20Obra/">
+          <span class="big" aria-hidden="true">08</span>
+          <span class="top mono"><span>08</span><span style="color:var(--mute)">Datos · Control</span></span>
+          <span><h3>Ciencia de datos y control de proyectos</h3>
+            <p>Manual por programa que conecta herramientas de datos con la administración y el control de obra.</p>
+            <ul><li>Power BI</li><li>Python</li><li>Control de obra</li></ul>
+            <span class="go">Ver proyecto →</span></span>
+        </a>
+        <a class="card" data-a="geo" href="proyectos/Obras%20Civiles/An%C3%A1lisis%20estructural/">
+          <span class="big" aria-hidden="true">09</span>
+          <span class="top mono"><span>09</span><span style="color:var(--mute)">Obra civil</span></span>
+          <span><h3>Prediseño estructural</h3>
+            <p>Herramienta de predimensionamiento de elementos estructurales para etapas tempranas de proyecto.</p>
+            <ul><li>JavaScript</li><li>Estructuras</li></ul>
+            <span class="go">Ver proyecto →</span></span>
+        </a>
+        <a class="card end" data-a="all" href="proyectos/">
+          <span><h3>Todos los proyectos</h3><span class="go">Entrar al portafolio completo →</span></span>
+        </a>
+      </div>
+      <div class="hbar" aria-hidden="true"><i id="hbar"></i></div>
+    </div>
+  </section>
+
+  <section class="sec" id="experiencia" aria-labelledby="xp-t">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow">05 — Experiencia</p><h2 id="xp-t">Obras reales,<br>datos reales.</h2></div>
+        <p>Oil &amp; Gas, transporte ferroviario, metro y fundaciones especiales en Argentina, Colombia y Chile.</p>
+      </div>
+      <div class="xp">
+        <article class="reveal"><p class="when">2026 — actual</p>
+          <div><h3>Analista de Datos y Control de Proyectos HSE</h3><p class="org">Pan American Energy · Buenos Aires</p></div>
+          <ul><li>Integración, transformación y validación de información con <strong>Power Query y Power BI</strong> para proyectos de Oil &amp; Gas.</li><li>KPIs, tableros e informes ejecutivos; automatización con <strong>Google Apps Script</strong>.</li><li>Seguimiento de costos, certificaciones y contratistas con trazabilidad histórica.</li></ul></article>
+        <article class="reveal"><p class="when">2025 — 2026</p>
+          <div><h3>Ingeniero de Planificación y Control</h3><p class="org">Contreras · Argentina</p></div>
+          <ul><li>Planificación y control de proyecto: <strong>línea base, forecast y curva S</strong>.</li><li>Reportes de gestión y control documental para dirección de proyecto.</li></ul></article>
+        <article class="reveal"><p class="when">2025</p>
+          <div><h3>Ingeniero de Proyectos — Geotecnia</h3><p class="org">AOSA S.A. · Buenos Aires</p></div>
+          <ul><li>Cubicaciones, <strong>APU y presupuestos</strong> para geotecnia y fundaciones (sondajes, calicatas, laboratorio).</li><li>Análisis de datos de campo y laboratorio: <strong>SPT, CBR, Proctor</strong>, triaxiales, consolidación y permeabilidad (Proyecto Mara, Catamarca).</li><li>Informes geotécnicos con parámetros de cimentación bajo ASTM y AASHTO.</li></ul></article>
+        <article class="reveal"><p class="when">2024</p>
+          <div><h3>Ingeniero de Planificación y Control</h3><p class="org">Equipos y Terratest · Metro de Bogotá Línea 1</p></div>
+          <ul><li>Seguimiento de <strong>75 pilotes</strong> (600 m lineales, Ø1500–1800 mm, profundidad media 45 m) en Aconex.</li><li><strong>Valor ganado (SPI, CPI, curva S)</strong> y partes diarios a inspección y cliente.</li><li>WBS/EDT, hitos contractuales y ruta crítica para actualización del forecast.</li></ul></article>
+        <article class="reveal"><p class="when">2024</p>
+          <div><h3>Ingeniero de Proyectos Trainee</h3><p class="org">Ferrara S.A. · Tren Alameda–Melipilla, Chile</p></div>
+          <ul><li>Presupuestos y cubicaciones de entibación, cimentación especial y exploración geotécnica.</li><li>Cubicación de pilotes, muros pantalla, muros berlineses y soil nailing bajo normativa NCh.</li></ul></article>
+        <article class="reveal"><p class="when">2021 — 2022</p>
+          <div><h3>Auxiliar docente de laboratorio</h3><p class="org">Universidad Nacional de Colombia · Medellín</p></div>
+          <ul><li>Ensayos de hormigón fresco y endurecido; caracterización de agregados y diseño de mezclas (ASTM / INVÍAS).</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="formacion" aria-labelledby="edu-t" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow">06 — Formación</p><h2 id="edu-t">Ingeniería<br>+ ciencia de datos.</h2></div>
+      </div>
+      <div class="edu">
+        <article class="reveal"><p class="mono" style="color:var(--acc);margin:0">2025 — en curso</p>
+          <h3>Maestría en Ciencia de Datos</h3><p class="org">Universidad Nacional Arturo Jauretche (UNAJ)</p>
+          <ul class="mods">
+            <li><span>Estadística y análisis exploratorio</span><span>Regresión</span></li>
+            <li><span>Bases de datos y SQL</span><span>MySQL · SQLite</span></li>
+            <li><span>Machine Learning y Data Mining</span><span>Clasificación · Clustering</span></li>
+            <li><span>Big Data y NoSQL</span><span>Spark · Hadoop · MongoDB</span></li>
+            <li><span>ETL, dashboards y data storytelling</span><span>Power BI</span></li>
+          </ul></article>
+        <article class="reveal"><p class="mono" style="color:var(--acc);margin:0">2024</p>
+          <h3>Ingeniería Civil</h3><p class="org">Universidad Nacional de Colombia · Matrícula COPNIA</p>
+          <ul class="mods">
+            <li><span>Geotecnia y mecánica de suelos</span><span>SPT · Triaxial</span></li>
+            <li><span>Pavimentos</span><span>CBR · Proctor</span></li>
+            <li><span>Estructuras y materiales</span><span>Hormigón</span></li>
+            <li><span>Construcción y gestión de obras</span><span>Presupuestos</span></li>
+          </ul></article>
+      </div>
+      <div class="creds reveal" style="margin-top:56px" aria-label="Credenciales">
+        <div class="row"><span class="n">01</span><span class="t">Título profesional apostillado</span><span class="f">A solicitud</span></div>
+        <div class="row"><span class="n">02</span><span class="t">Matrícula profesional COPNIA</span><span class="f">A solicitud</span></div>
+        <div class="row"><span class="n">03</span><span class="t">Certificado de maestría en curso</span><span class="f">A solicitud</span></div>
+        <div class="row"><span class="n">04</span><span class="t">Referencias laborales</span><span class="f">A solicitud</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto" aria-labelledby="cont-t">
+    <div class="wrap">
+      <p class="eyebrow" id="cont-t">07 — Contacto</p>
+      <button class="huge" type="button" id="mailBtn" data-u="williamsaenz343" data-d="gmail.com"><span>Hablemos</span><br><span>de su proyecto&nbsp;→</span></button>
+      <p class="mailout" id="mailOut" aria-live="polite"></p>
+      <div class="links">
+        <a href="wa/?ar" rel="nofollow">WhatsApp AR <span aria-hidden="true">↗</span></a>
+        <a href="wa/?uy" rel="nofollow">WhatsApp UY <span aria-hidden="true">↗</span></a>
+        <a href="#contacto" id="mailLink" rel="nofollow">Correo <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/william-saenz-s" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/williamsaenz" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="docs/cv-william-saenz.pdf">CV · PDF <span aria-hidden="true">↗</span></a>
+      </div>
+      <footer class="foot mono"><span>© 2026 William D. Saenz</span><span>Ingeniería civil · Datos · Planificación y control</span></footer>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  document.body.classList.remove('no-js');
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- 3D: curva S + histograma + perfil de suelo ---------- */
+  const cv = document.getElementById('scene'), ctx = cv.getContext('2d');
+  const T = 24;                                   // periodos (semanas/meses)
+  const lg = (t, c, k) => 1 / (1 + Math.exp(-(t - c) / k));
+  const norm = (f) => { const a = f(0), b = f(T); return t => (f(t) - a) / (b - a) * 100; };
+  const PV = norm(t => lg(t, 11, 2.9));
+  const EV = norm(t => lg(t, 12.2, 3.1));
+  const ACr = t => EV(t) * (1 + 0.075 * Math.min(1, t / 10));
+  const hist = [...Array(T)].map((_, i) => PV(i + 1) - PV(i));
+  const hmax = Math.max(...hist);
+  // escena en unidades: x ∈ [-6,6] tiempo, y ∈ [0,4] % , z ∈ [-1.6,1.6]
+  const X = t => -6 + 12 * t / T, Y = v => -(v / 100) * 4, Zs = { pv: -1.1, ev: 0, ac: 1.1 };
+  const strata = [ {d:0.35, c:'201,165,107'}, {d:0.9, c:'174,96,64'}, {d:1.5, c:'130,138,128'} ];
+  let W = 0, H = 0, DPR = 1, a = -0.55, tilt = 0.38, tTilt = 0.38, mx = 0, t0 = performance.now(), raf = 0, visible = true;
+  const hud = id => document.getElementById(id);
+  function size(){ DPR = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR,0,0,DPR,0,0); }
+  function proj(p, S, cx, cy, ca, sa, ct, st){ const x = p[0]*ca - p[2]*sa, z = p[0]*sa + p[2]*ca, y = p[1]*ct - z*st, z2 = p[1]*st + z*ct, f = 14/(14+z2); return [cx + x*S*f, cy + y*S*f, z2]; }
+  function draw(now){
+    const t = (now - t0) / 1000;
+    if (!RM.matches) { tilt += (tTilt - tilt) * 0.05; a = -0.55 + Math.sin(t * 0.12) * 0.35 + scrollY * 0.0012 + mx * 0.6; }
+    const dd = RM.matches ? 15 : 4 + ((t * 1.25) % 17);            // fecha de corte
+    const ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(tilt), st = Math.sin(tilt);
+    const wide = W > 900, S = Math.min(W * (wide ? 0.043 : 0.058), H * (wide ? 0.072 : 0.05)), cx = W * (wide ? 0.56 : 0.5), cy = H * (wide ? 0.47 : 0.25);
+    const P = p => proj(p, S, cx, cy, ca, sa, ct, st);
+    const line = (A, B, col, w, dash) => { const p = P(A), q = P(B); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); };
+    ctx.clearRect(0, 0, W, H);
+    // perfil de suelo bajo la base
+    let prev = 0;
+    strata.forEach((s, i) => {
+      const y = s.d, o = 0.35 - i * 0.06;
+      const c = [[-6,y,-1.6],[6,y,-1.6],[6,y,1.6],[-6,y,1.6]];
+      for (let k = 0; k < 4; k++) line(c[k], c[(k+1)%4], 'rgba('+s.c+','+o+')', 1);
+      [[-6,-1.6],[6,-1.6],[6,1.6],[-6,1.6]].forEach(q => line([q[0],prev,q[1]],[q[0],y,q[1]],'rgba('+s.c+','+(o*0.7)+')',1));
+      for (let x = -5; x <= 5; x += 1.25) line([x, y, 1.6], [x + 0.6, y - (y - prev) * 0.5, 1.6], 'rgba('+s.c+','+(o*0.55)+')', 0.8);
+      prev = y;
     });
-  </script>
+    // sondeo con golpes SPT
+    line([4.5, 0, 0.6], [4.5, 1.5, 0.6], 'rgba(233,236,239,.55)', 1.4);
+    [0.3, 0.6, 0.9, 1.2, 1.45].forEach((d, i) => { const n = [6, 11, 19, 28, 41][i]; line([4.5, d, 0.6], [4.5 + n / 30, d, 0.6], 'rgba(233,236,239,.45)', 1); });
+    const lab = P([4.5, 1.62, 0.6]); ctx.fillStyle = 'rgba(174,181,189,.8)'; ctx.font = '10px "Geist Mono", monospace'; ctx.fillText('SPT · N', lab[0] - 18, lab[1] + 12);
+    // base: grilla de tiempo y % 
+    for (let i = 0; i <= T; i += 2) line([X(i), 0, -1.6], [X(i), 0, 1.6], 'rgba(200,208,217,.10)', 1);
+    for (let v = 0; v <= 100; v += 25) line([-6, Y(v), -1.6], [6, Y(v), -1.6], 'rgba(200,208,217,'+(v ? .08 : .2)+')', 1);
+    line([-6, 0, -1.6], [-6, Y(100), -1.6], 'rgba(200,208,217,.25)', 1);
+    // histograma de recursos (plano trasero)
+    for (let i = 0; i < T; i++) {
+      const h = hist[i] / hmax * 1.6, x0 = X(i) + 0.08, x1 = X(i + 1) - 0.08, z = -1.6, past = i + 1 <= dd;
+      const col = past ? 'rgba(255,106,43,.55)' : 'rgba(200,208,217,.22)';
+      line([x0, 0, z], [x0, -h, z], col, 1); line([x0, -h, z], [x1, -h, z], col, 1); line([x1, -h, z], [x1, 0, z], col, 1);
+    }
+    // curvas S
+    const curve = (f, z, col, w, to, dash) => { ctx.setLineDash(dash || []); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); for (let s = 0; s <= to + 1e-6; s += 0.25) { const p = P([X(s), Y(f(s)), z]); s ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } ctx.stroke(); };
+    const curtain = (f, z, col, to) => { for (let s = 0; s <= to; s += 1) line([X(s), 0, z], [X(s), Y(f(s)), z], col, 0.6); };
+    curtain(PV, Zs.pv, 'rgba(142,152,163,.10)', T);
+    curtain(EV, Zs.ev, 'rgba(255,106,43,.12)', dd);
+    curtain(ACr, Zs.ac, 'rgba(111,183,255,.12)', dd);
+    curve(PV, Zs.pv, 'rgba(142,152,163,.85)', 1.6, T);
+    curve(EV, Zs.ev, '#FF6A2B', 2.6, dd);
+    curve(ACr, Zs.ac, '#6FB7FF', 2, dd);
+    // forecast AC hasta EAC
+    const cpi = EV(dd) / ACr(dd), spi = EV(dd) / PV(dd), eac = 100 / cpi;
+    const fc = s => ACr(dd) + (s - dd) / (T - dd) * (eac - ACr(dd));
+    ctx.setLineDash([5, 6]); ctx.strokeStyle = 'rgba(111,183,255,.6)'; ctx.lineWidth = 1.4; ctx.beginPath();
+    for (let s = dd; s <= T + 1e-6; s += 0.5) { const p = P([X(s), Y(Math.min(140, fc(s))), Zs.ac]); s === dd ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]); } ctx.stroke(); ctx.setLineDash([]);
+    // plano de fecha de corte
+    const xd = X(dd), q = [[xd,0,-1.6],[xd,0,1.6],[xd,Y(105),1.6],[xd,Y(105),-1.6]].map(P);
+    ctx.fillStyle = 'rgba(255,106,43,.05)'; ctx.beginPath(); q.forEach((p,i)=> i ? ctx.lineTo(p[0],p[1]) : ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,106,43,.35)'; ctx.lineWidth = 1; ctx.stroke();
+    [[EV, Zs.ev, '#FF6A2B'], [ACr, Zs.ac, '#6FB7FF'], [PV, Zs.pv, '#C8D0D9']].forEach(([f, z, c]) => { const p = P([xd, Y(f(dd)), z]); ctx.fillStyle = c; ctx.beginPath(); ctx.arc(p[0], p[1], 3.6, 0, 6.283); ctx.fill(); });
+    // HUD
+    const f1 = v => v.toFixed(1) + ' %', f2 = v => v.toFixed(2);
+    hud('hDate').textContent = 'CORTE S' + String(Math.floor(dd)).padStart(2, '0');
+    hud('hPV').textContent = f1(PV(dd)); hud('hEV').textContent = f1(EV(dd)); hud('hAC').textContent = f1(ACr(dd));
+    hud('hSPI').textContent = f2(spi); hud('hSPI').className = spi < 0.95 ? 'bad' : 'ok';
+    hud('hCPI').textContent = f2(cpi); hud('hCPI').className = cpi < 0.95 ? 'bad' : 'ok';
+    hud('hEAC').textContent = f2(eac / 100);
+    if (!RM.matches && visible) raf = requestAnimationFrame(draw);
+  }
+  function start(){ cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
+  size(); start();
+  addEventListener('resize', () => { size(); if (RM.matches) start(); });
+  addEventListener('pointermove', e => { tTilt = 0.2 + (e.clientY / innerHeight) * 0.42; mx = e.clientX / innerWidth - 0.5; if (RM.matches) { tilt = tTilt; a = -0.55 + mx * 0.6; start(); } }, { passive: true });
+  RM.addEventListener('change', start);
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) start(); }).observe(cv);
+
+  /* ---------- navegación ---------- */
+  const nav = document.getElementById('nav'), prog = document.getElementById('progress');
+  const btn = document.getElementById('menuBtn'), menu = document.getElementById('menu');
+  const closeMenu = () => { menu.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Abrir menú'); };
+  btn.addEventListener('click', () => { const o = menu.classList.toggle('open'); btn.setAttribute('aria-expanded', String(o)); btn.setAttribute('aria-label', o ? 'Cerrar menú' : 'Abrir menú'); });
+  menu.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { closeMenu(); btn.focus(); } });
+  const links = [...menu.querySelectorAll('a')], secs = links.map(l => document.querySelector(l.getAttribute('href')));
+
+  /* texto que se enciende */
+  const stEl = document.getElementById('statement');
+  (function split(node){ [...node.childNodes].forEach(n => { if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) f.appendChild(document.createTextNode(w)); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; f.appendChild(s); } }); node.replaceChild(f, n); } else split(n); }); })(stEl);
+  const words = [...stEl.querySelectorAll('.w')];
+
+  const pipe = document.getElementById('pipe'), hs = document.getElementById('proyectos'), track = document.getElementById('track'), hbar = document.getElementById('hbar');
+  const desk = matchMedia('(min-width:761px)');
+  function onScroll(){
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    nav.classList.toggle('solid', y > 40);
+    prog.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+    let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * 0.4) cur = i; });
+    links.forEach((l, i) => l.setAttribute('aria-current', String(i === cur)));
+    const r = stEl.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.35)));
+    const on = Math.round(p * words.length); words.forEach((w, i) => w.classList.toggle('on', i < on));
+    const pr = pipe.getBoundingClientRect(), pp = Math.min(1, Math.max(0, (innerHeight * 0.8 - pr.top) / (innerHeight * 0.5)));
+    pipe.style.setProperty('--fill', (pp * 100).toFixed(1) + '%');
+    if (desk.matches) {
+      const hr = hs.getBoundingClientRect(), span = hs.offsetHeight - innerHeight, hp = Math.min(1, Math.max(0, -hr.top / span));
+      const dist = Math.max(0, track.scrollWidth - innerWidth);
+      track.style.transform = 'translate3d(' + (-hp * dist).toFixed(1) + 'px,0,0)';
+      hbar.style.width = (hp * 100).toFixed(1) + '%';
+    }
+  }
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+
+  /* foco por teclado dentro del carrusel: llevar la tarjeta a la vista */
+  track.addEventListener('focusin', e => {
+    if (!desk.matches) return;
+    const cards = [...track.querySelectorAll('.card:not([hidden])')], i = cards.indexOf(e.target.closest('.card'));
+    if (i < 0) return; const span = hs.offsetHeight - innerHeight;
+    scrollTo({ top: hs.offsetTop + span * (cards.length > 1 ? i / (cards.length - 1) : 0), behavior: 'auto' });
+  });
+
+  /* filtros */
+  const fbtn = [...document.querySelectorAll('.filters button')];
+  fbtn.forEach(b => b.addEventListener('click', () => {
+    fbtn.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const f = b.dataset.f;
+    track.querySelectorAll('.card').forEach(c => { c.hidden = !(f === 'all' || c.dataset.a === 'all' || c.dataset.a.split(' ').includes(f)); });
+    scrollTo({ top: hs.offsetTop, behavior: RM.matches ? 'auto' : 'smooth' }); onScroll();
+  }));
+
+  /* correo sin exponer la dirección en el HTML */
+  const mb = document.getElementById('mailBtn'), mo = document.getElementById('mailOut');
+  const sendMail = e => { if (e) e.preventDefault(); const m = mb.dataset.u + '@' + mb.dataset.d; mo.textContent = m; location.href = 'mailto:' + m; };
+  mb.addEventListener('click', sendMail);
+  document.getElementById('mailLink').addEventListener('click', sendMail);
+
+  /* apariciones */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+</script>
 </body>
 </html>
