@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /wa/
+Disallow: /docs/
+Sitemap: https://williamsaenz.github.io/sitemap.xml
