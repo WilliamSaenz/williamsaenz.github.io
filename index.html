@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=Geist:wght@400;500&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"William D. Saenz","jobTitle":"Ingeniero civil — Datos, planificación y control de proyectos","url":"https://williamsaenz.github.io/","sameAs":["https://www.linkedin.com/in/william-saenz-s","https://github.com/williamsaenz"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Universidad Nacional de Colombia"},{"@type":"CollegeOrUniversity","name":"Universidad Nacional Arturo Jauretche"}],"knowsAbout":["Análisis de datos","Python","SQL","Power BI","DAX","Pandas","NumPy","Spark","Machine Learning","Deep Learning","ETL","Primavera P6","MS Project","WBS/EDT","CPM","Earned Value Management","Curva S","Forecast","3WLA","CAPEX","OPEX","APU","Presupuestos","Geotecnia","Pavimentos","SPT","CBR","Proctor"]}
+{"@context":"https://schema.org","@type":"Person","name":"William D. Saenz","jobTitle":"Ingeniero civil — Datos, planificación y control de proyectos","url":"https://williamsaenz.github.io/","sameAs":["https://www.linkedin.com/in/william-saenz-s"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Universidad Nacional de Colombia"},{"@type":"CollegeOrUniversity","name":"Universidad Nacional Arturo Jauretche"}],"knowsAbout":["Análisis de datos","Python","SQL","Power BI","DAX","Pandas","NumPy","Spark","Machine Learning","Deep Learning","ETL","Primavera P6","MS Project","WBS/EDT","CPM","Earned Value Management","Curva S","Forecast","3WLA","CAPEX","OPEX","APU","Presupuestos","Geotecnia","Pavimentos","SPT","CBR","Proctor"]}
 </script>
 <script>document.documentElement.className='js'</script>
 <style>
@@ -52,7 +52,7 @@ body{overflow-x:hidden}
 button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 :root{--l:max(4vw,16px,env(safe-area-inset-left,0px));--r:max(4vw,16px,env(safe-area-inset-right,0px))}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-body{display:grid;grid-template-rows:auto minmax(200px,41%) minmax(0,1fr)}
+body{display:grid;grid-template-rows:auto minmax(200px,1fr) auto}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px var(--r) 12px var(--l)}
 h1{font-size:18px;line-height:1.3;letter-spacing:0}header p{margin:0;font-size:14px}
 #stage{position:relative;touch-action:pan-y;cursor:ew-resize;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -86,6 +86,9 @@ html:not(.js) .md{display:block}html:not(.js) .nav button{display:none}html:not(
 @media(hover:hover){.hito:hover span,.nav button:hover{color:var(--ink)}.st:hover:not(:disabled){border-color:var(--ink)}}
 @media(hover:none){.btn:hover{background:none;color:inherit}.btn.pri:hover{background:var(--acc);color:var(--on)}}
 .btn:active{background:var(--ink)!important;color:var(--bg)!important}
+/* PC: el panel mide lo que mide su contenido y la curva ocupa todo el resto */
+@media(min-width:821px) and (min-height:561px){main{max-height:60vh;transition:height .55s var(--ease)}
+.js .md>div:last-child{display:grid}.js .md article{grid-area:1/1}.js .md article:not(.on){display:block;visibility:hidden}}
 /* celular y tableta: página natural con barra al alcance del pulgar */
 @media(max-width:820px),(max-height:560px){
 html,body{height:auto}body{display:block;padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
@@ -275,7 +278,7 @@ main{overflow:visible;padding-top:22px;padding-bottom:28px;min-height:calc(100vh
 </div></section>
 
 <section id="contacto" aria-label="Contacto"><div class="two"><div class="hd"><h2>Hablemos de su proyecto</h2><p>Consultas, propuestas y oportunidades laborales por el canal que prefiera.</p><p class="cp">© 2026 William D. Saenz</p></div><div class="acts ct"><a class="btn pri" href="wa/?ar" rel="nofollow">WhatsApp Argentina</a><a class="btn pri" href="wa/?uy" rel="nofollow">WhatsApp Uruguay</a><button type="button" class="btn" data-mail>Correo</button>
-<a class="btn" href="https://www.linkedin.com/in/william-saenz-s" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/williamsaenz" target="_blank" rel="noopener">GitHub</a><a class="btn" href="docs/cv-william-saenz.pdf" target="_blank" rel="noopener">CV en PDF</a></div></div></section>
+<a class="btn" href="https://www.linkedin.com/in/william-saenz-s" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="docs/cv-william-saenz.pdf" target="_blank" rel="noopener">CV en PDF</a></div></div></section>
 
 </main>
 <script>
@@ -310,13 +313,15 @@ function draw() {
 }
 function kick() { if (!raf) raf = requestAnimationFrame(draw); }
 /* navegación */
+var PC = matchMedia('(min-width:821px) and (min-height:561px)');
+function panel() { var m = $('main'); if (!PC.matches) { m.style.height = m.style.overflow = ''; return; } var k = getComputedStyle(m), h = Math.ceil(secs[cur].offsetHeight + parseFloat(k.paddingTop) + parseFloat(k.paddingBottom) + 1); m.style.height = h + 'px'; m.style.overflow = h > innerHeight * .6 ? 'auto' : 'hidden'; }
 function label(i) { return hs[i] ? hs[i].textContent : ''; }
 function show(i, snap) {
   i = Math.max(0, Math.min(last, i)); if (snap) goal = at(i);
   if (i !== cur) { cur = i; secs.forEach(function (s, k) { s.classList.toggle('on', k === i); if (k === i) hs[k].setAttribute('aria-current', 'true'); else hs[k].removeAttribute('aria-current'); });
     $('main').scrollTop = 0; $('#prev').disabled = !i; $('#next').disabled = i === last; $('#prev small').textContent = label(i - 1); $('#next small').textContent = label(i + 1); $('#pos').textContent = (i + 1) + ' de ' + (last + 1); }
   kick(); }
-function go(i, push) { show(i, true); if (push && location.hash !== '#' + secs[cur].id) history.pushState(null, '', '#' + secs[cur].id); window.scrollTo(0, 0); }
+function go(i, push) { show(i, true); panel(); if (push && location.hash !== '#' + secs[cur].id) history.pushState(null, '', '#' + secs[cur].id); window.scrollTo(0, 0); }
 function route() { var i = secs.map(function (s) { return '#' + s.id; }).indexOf(location.hash); go(i < 0 ? 0 : i); }
 document.addEventListener('click', function (e) {
   var l = e.target.closest('a[href^="#"]'), b = e.target.closest('.nav button'), m = e.target.closest('[data-mail]');
@@ -337,12 +342,12 @@ st.addEventListener('pointermove', function (e) {
   if (d0 && !drag && Math.abs(e.clientX - d0[0]) > 6) { drag = moved = true; try { st.setPointerCapture(e.pointerId); } catch (x) {} }
   if (drag) follow(e); else if (e.pointerType === 'mouse') { mx = (e.clientX - st.getBoundingClientRect().left) / W - .5; kick(); } });
 st.addEventListener('pointerup', function (e) { if (drag || (d0 && !d0[2])) { if (!drag) follow(e); drag = false; go(cur, true); } d0 = null; });
-st.addEventListener('pointercancel', function () { drag = false; d0 = null; show(cur, true); });
+st.addEventListener('pointercancel', function () { drag = false; d0 = null; go(cur); });
 st.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
 /* tamaño, giro del teléfono y regreso con el botón Atrás */
 function fit() { size(); draw(); }
 if (window.ResizeObserver) new ResizeObserver(fit).observe(st); else addEventListener('resize', fit);
-addEventListener('pageshow', fit);
+addEventListener('pageshow', fit); addEventListener('resize', panel); if (document.fonts) document.fonts.ready.then(panel);
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 size(); route(); draw();
 })();
